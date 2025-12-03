@@ -1,12 +1,12 @@
 
-# 🏫 School Site Selection – PostGIS + QGIS + LLM SQL Assistant
+#  School Site Selection – PostGIS + QGIS + LLM SQL Assistant
 
-## 📌 1. Objective  
+##  1. Objective  
 Find new suitable areas for building a new school in the study area using geospatial criteria.
 
 ---
 
-## 📌 2. Selection Criteria  
+##  2. Selection Criteria  
 A land parcel must satisfy:
 
 1. **Land use type**:  
@@ -22,7 +22,7 @@ A land parcel must satisfy:
 
 ---
 
-## 📌 3. Final SQL Query  
+##  3. Final SQL Query  
 ```sql
 SELECT 
     l.id,
@@ -47,7 +47,7 @@ AND EXISTS (
 
 ---
 
-## 📌 4. QGIS Loading Procedure
+##  4. QGIS Loading Procedure
 
 1. Open **DB Manager**  
 2. Select database → **SQL Window**  
@@ -64,14 +64,14 @@ Right-click → **Set Layer CRS** → Match CRS of `Landuse`.
 
 ---
 
-## 📌 5. Chatbot Behavior (LLM SQL Assistant)
+##  5. Chatbot Behavior (LLM SQL Assistant)
 
-### ✔ Fixed school-site SQL override  
+###  Fixed school-site SQL override  
 Whenever user requests school site selection, chatbot must return *exact SQL above*.
 
 ---
 
-## 📌 6. Run Instructions (Plugin Workflow)
+##  6. Run Instructions (Plugin Workflow)
 
 ### Step 1 — Connect to Database
 Fill in:  
@@ -93,7 +93,7 @@ Use **Load as new layer** settings.
 
 ---
 
-## 📌 7. Result  
+##  7. Result  
 Final output: **7 suitable parcels** for new school construction.
 
 ---
