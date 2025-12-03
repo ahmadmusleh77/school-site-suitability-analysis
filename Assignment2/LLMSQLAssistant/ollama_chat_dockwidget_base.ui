@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LLMSQLAssistantDockWidgetBase</class>
+ <widget class="QDockWidget" name="LLMSQLAssistantDockWidgetBase">
+  <property name="windowTitle">
+   <string>LLM SQL Assistant</string>
+  </property>
+  <widget class="QWidget" name="dockWidgetContents">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QGroupBox" name="grpDb">
+      <property name="title">
+       <string>PostgreSQL Database Connection</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayoutDb">
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblHost">
+         <property name="text">
+          <string>Host</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="txtHost"/>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="lblPort">
+         <property name="text">
+          <string>Port</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLineEdit" name="txtPort"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lblDb">
+         <property name="text">
+          <string>Database</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="txtDatabase"/>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="lblUser">
+         <property name="text">
+          <string>User</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <widget class="QLineEdit" name="txtUser"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="lblPassword">
+         <property name="text">
+          <string>Password</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="txtPassword">
+         <property name="echoMode">
+          <enum>QLineEdit::Password</enum>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QPushButton" name="btnConnect">
+         <property name="text">
+          <string>Connect</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0" colspan="4">
+        <widget class="QLabel" name="lblStatus">
+         <property name="text">
+          <string>Not connected</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpModel">
+      <property name="title">
+       <string>Ollama Model Configuration</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayoutModel">
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblModel">
+         <property name="text">
+          <string>Model</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="cboModel">
+         <item>
+          <property name="text">
+           <string>llama3</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>llama3.1</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="lblOllamaUrl">
+         <property name="text">
+          <string>Ollama URL</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLineEdit" name="txtOllamaUrl">
+         <property name="text">
+          <string>http://localhost:11434/api/generate</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0" colspan="4">
+        <widget class="QCheckBox" name="chkIncludeSchema">
+         <property name="text">
+          <string>Include Database Schema in Prompt</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0" colspan="4">
+        <widget class="QLabel" name="lblTables">
+         <property name="text">
+          <string>Select Tables (optional)</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0" colspan="3">
+        <widget class="QListWidget" name="listTables"/>
+       </item>
+       <item row="3" column="3">
+        <widget class="QPushButton" name="btnFetchTables">
+         <property name="text">
+          <string>Fetch Tables</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpPrompt">
+      <property name="title">
+       <string>User Request</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayoutPrompt">
+       <item>
+        <widget class="QPlainTextEdit" name="txtQuestion"/>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnGenerateSQL">
+         <property name="text">
+          <string>Send to Ollama / Generate SQL</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <widget class="QWidget" name="tabResponse">
+       <attribute name="title">
+        <string>Prompt</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutResp">
+        <item>
+         <widget class="QPlainTextEdit" name="txtResponse"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabSql">
+       <attribute name="title">
+        <string>SQL</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutSql">
+        <item>
+         <widget class="QPlainTextEdit" name="txtSQL"/>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpRun">
+      <property name="title">
+       <string>Execute SQL and Create Layer</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayoutRun">
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblLayerName">
+         <property name="text">
+          <string>Layer name</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="txtLayerName">
+         <property name="text">
+          <string>llm_result</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QPushButton" name="btnRunSQL">
+         <property name="text">
+          <string>Run SQL</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

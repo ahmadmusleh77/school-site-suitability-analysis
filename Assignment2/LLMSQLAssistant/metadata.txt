@@ -1,0 +1,19 @@
+[general]
+name=LLMSQLAssistant
+qgisMinimumVersion=3.0
+description=LLM SQL Assistant (Pro) - Text to PostGIS SQL for school site selection and other tasks
+version=2.0
+author=Ali
+email=
+about=Generate PostGIS SQL from natural language using a local LLM (Ollama) and create result layers in QGIS.
+category=Analysis
+icon=icon.png
+
+[python]
+plugin_type=python
+pythonsupport=true
+homepage=
+tracker=
+repository=
+experimental=false
+deprecated=false
